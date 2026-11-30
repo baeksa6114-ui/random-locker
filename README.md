@@ -18,3 +18,5 @@ Python을 설치할 때 PATH 추가를 선택하고, Tkinter가 포함된 공식
 학번과 전화번호는 문자열로 처리합니다. Excel에서 이미 숫자로 저장되어 앞자리 0이 사라진 경우 복구할 수 없으므로 원본 열을 텍스트로 저장해야 합니다. CSV는 UTF-8 BOM 또는 CP949를 지원합니다. 개인정보가 포함된 출력물은 안전한 위치에 보관하세요.
 
 테스트: `python -m unittest discover -s tests`.
+
+test
