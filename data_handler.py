@@ -44,7 +44,7 @@ def validate(df, mapping, pattern=r'.+', existing_ids=()):
 
 def load_existing(path):
     df = read_table(path, '배정자')
-    required = ['사물함 번호', '학번', '이름', '전화번호']
+    required = ['사물함 번호', '학번', '이름']
     if not set(required) <= set(df.columns): raise ValueError('배정자 시트에 필요한 열이 없습니다.')
     records = []
     for _, row in df.iterrows():

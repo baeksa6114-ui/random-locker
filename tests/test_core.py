@@ -26,7 +26,9 @@ class CoreTests(unittest.TestCase):
             path = Path(d) / 'result.xlsx'
             save_excel(path, assigned, waiting, empty)
             save_csvs(d, assigned, waiting)
-            self.assertEqual(load_existing(path), [{k:v for k,v in x.items() if k in ['사물함 번호','학번','이름','전화번호']} for x in assigned])
+            self.assertEqual(load_existing(path), [{k:v for k,v in x.items() if k in ['사물함 번호','학번','이름']} for x in assigned])
+            self.assertEqual(list(pd.read_excel(path, sheet_name='배정자').columns), ['이름', '학번', '사물함 번호'])
+            self.assertEqual(list(pd.read_csv(Path(d) / '사물함 배정결과.csv').columns), ['이름', '학번', '사물함 번호'])
             self.assertTrue((Path(d) / '사물함 배정결과.csv').read_bytes().startswith(b'\xef\xbb\xbf'))
 
     def test_layout(self):

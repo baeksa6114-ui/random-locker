@@ -5,12 +5,13 @@ from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 from locker import locker_key
 
-FIELDS = ['사물함 번호', '학번', '이름', '전화번호']
+FIELDS = ['이름', '학번', '사물함 번호']
+WAITING_FIELDS = ['학번', '이름', '전화번호']
 
 def save_excel(path, assigned, waiting, empty):
     wb = Workbook()
     wb.remove(wb.active)
-    for title, fields, rows in [('배정자', FIELDS, sorted(assigned, key=lambda x: locker_key(x['사물함 번호']))), ('대기자', FIELDS[1:], waiting), ('빈 사물함', ['사물함 번호'], [{'사물함 번호': x} for x in empty])]:
+    for title, fields, rows in [('배정자', FIELDS, sorted(assigned, key=lambda x: locker_key(x['사물함 번호']))), ('대기자', WAITING_FIELDS, waiting), ('빈 사물함', ['사물함 번호'], [{'사물함 번호': x} for x in empty])]:
         ws = wb.create_sheet(title)
         ws.append(fields)
         for cell in ws[1]:
@@ -25,7 +26,7 @@ def save_excel(path, assigned, waiting, empty):
     wb.save(path)
 
 def save_csvs(directory, assigned, waiting):
-    for filename, fields, rows in [('사물함 배정결과.csv', FIELDS, sorted(assigned, key=lambda x: locker_key(x['사물함 번호']))), ('사물함 대기자.csv', FIELDS[1:], waiting)]:
+    for filename, fields, rows in [('사물함 배정결과.csv', FIELDS, sorted(assigned, key=lambda x: locker_key(x['사물함 번호']))), ('사물함 대기자.csv', WAITING_FIELDS, waiting)]:
         with (Path(directory) / filename).open('w', encoding='utf-8-sig', newline='') as f:
             writer = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore')
             writer.writeheader()

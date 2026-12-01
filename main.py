@@ -137,7 +137,7 @@ class App(tk.Tk):
     def lockers(self): return make_lockers(self.rows.get(), self.cols.get(), self.excluded.get(), self.start_col.get())
     def count_lockers(self): self.guarded(lambda: messagebox.showinfo('사물함', f'사용 가능: {len(self.lockers())}개'))
     def show_issues(self): self.list_rows(self.issues, ['행', '구분', '사유'] + FIELDS)
-    def show_result(self): self.list_rows(self.assigned, ['사물함 번호', '학번', '이름', '전화번호'])
+    def show_result(self): self.list_rows(self.assigned, ['이름', '학번', '사물함 번호'])
     def update_summary(self): self.summary.set(f'배정 {len(self.assigned)}명 | 대기 {len(self.waiting)}명 | 빈 사물함 {len(self.empty)}개' + (' | 확정' if self.confirmed else ' | 미확정'))
 
     def run_draw(self):
